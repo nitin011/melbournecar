@@ -1,0 +1,23 @@
+Options +FollowSymlinks
+RewriteEngine On
+
+# --- Handle admin (backend) URLs ---
+RewriteCond %{REQUEST_URI} ^/carr/admin
+RewriteRule ^carr/admin/assets/(.*)$ backend/web/assets/$1 [L]
+RewriteRule ^carr/admin/css/(.*)$ backend/web/css/$1 [L]
+
+RewriteCond %{REQUEST_URI} !^/carr/backend/web/(assets|css)/
+RewriteCond %{REQUEST_URI} ^/carr/admin
+RewriteRule ^carr/admin(/.*)?$ backend/web/index.php [L]
+
+# --- Handle frontend assets ---
+RewriteCond %{REQUEST_URI} ^/carr/(assets|css)
+RewriteRule ^carr/assets/(.*)$ frontend/web/assets/$1 [L]
+RewriteRule ^carr/css/(.*)$ frontend/web/css/$1 [L]
+
+# --- Default: route all other requests to frontend ---
+RewriteCond %{REQUEST_URI} !^/carr/(frontend|backend)/web/(assets|css)/
+RewriteCond %{REQUEST_URI} !carr/index.php
+RewriteCond %{REQUEST_FILENAME} !-f [OR]
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^carr/.*$ frontend/web/index.php

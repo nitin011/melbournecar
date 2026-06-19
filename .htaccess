@@ -1,0 +1,27 @@
+Options +FollowSymlinks
+RewriteEngine On
+
+# Admin area assets and routes.
+RewriteRule ^admin/assets/(.*)$ backend/web/assets/$1 [L]
+RewriteRule ^admin/css/(.*)$ backend/web/css/$1 [L]
+RewriteRule ^admin/js/(.*)$ backend/web/js/$1 [L]
+RewriteRule ^admin/img/(.*)$ backend/web/img/$1 [L]
+RewriteRule ^admin/vendor/(.*)$ backend/web/vendor/$1 [L]
+RewriteRule ^admin/scss/(.*)$ backend/web/scss/$1 [L]
+RewriteRule ^admin/uploads/(.*)$ backend/web/uploads/$1 [L]
+RewriteRule ^admin/?(.*)$ backend/web/index.php [L,QSA]
+
+
+# Frontend assets and routes.
+RewriteRule ^assets/(.*)$ frontend/web/assets/$1 [L]
+RewriteRule ^css/(.*)$ frontend/web/css/$1 [L]
+RewriteRule ^js/(.*)$ frontend/web/js/$1 [L] 
+RewriteRule ^fonts/(.*)$ frontend/web/fonts/$1 [L] 
+RewriteRule ^images/(.*)$ frontend/web/images/$1 [L]
+RewriteRule ^site-assets/(.*)$ frontend/web/site-assets/$1 [L]
+
+RewriteCond %{REQUEST_URI} !^/cars/(frontend|backend)/web/(assets|css)/ 
+RewriteCond %{REQUEST_URI} !index.php
+RewriteCond %{REQUEST_FILENAME} !-f [OR]
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^.*$ frontend/web/index.php [L,QSA]

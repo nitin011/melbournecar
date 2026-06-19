@@ -1,0 +1,59 @@
+/*--------------------------------------------------------------
+>>> TABLE OF CONTENTS:
+----------------------------------------------------------------
+# Utility
+# Cards
+# Common
+# Form
+# Navigations
+# Animations
+# Mobile Nav
+# Search Popup
+# Page Header
+# Google Map
+# Client Carousel
+--------------------------------------------------------------*/
+
+/*--------------------------------------------------------------
+# Common
+--------------------------------------------------------------*/
+:root {
+  --gizmo-gray: #484848;
+  --gizmo-gray-rgb: 72, 72, 72;
+  --gizmo-base: #f50202;
+  --gizmo-base-rgb: 245, 2, 2;
+  --bs-yellow: #f50202;
+  --bs-warning: #f50202;
+  --bs-warning-rgb: 245, 2, 2;
+  --gizmo-black: #102039;
+  --gizmo-black-rgb: 16, 32, 57;
+}
+
+.btn-warning,
+.btn-warning:hover,
+.btn-warning:focus {
+  color: #fff;
+  background-color: var(--gizmo-base);
+  border-color: var(--gizmo-base);
+}
+
+.text-warning {
+  color: var(--gizmo-base) !important;
+}
+
+.bg-warning {
+  background-color: var(--gizmo-base) !important;
+}
+
+.border-warning {
+  border-color: var(--gizmo-base) !important;
+}
+
+
+
+
+
+
+/*--------------------------------------------------------------
+# End
+--------------------------------------------------------------*/
